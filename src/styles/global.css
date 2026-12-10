@@ -38,10 +38,3 @@
 @utility container-bkr {
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
 }
-
-@utility bg-grid-technical {
-  background-image:
-    linear-gradient(to right, rgb(15 41 74 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 41 74 / 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
-}

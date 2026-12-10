@@ -1,79 +1,75 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, BadgeCheck, ShieldCheck } from 'lucide-astro';
-import Badge from '../common/Badge.astro';
+import { ArrowRight } from 'lucide-astro';
 import Button from '../common/Button.astro';
-import { company } from '../../data/company';
+import { company, highlights } from '../../data/company';
 import { fleet } from '../../data/fleet';
 import truckImage from '../../assets/images/truck-armroll.svg';
 ---
 
 <section id="beranda" class="relative overflow-hidden bg-white">
-  <div
-    class="bg-grid-technical absolute inset-0 mask-[linear-gradient(to_bottom,black,transparent)]"
-    aria-hidden="true"
-  ></div>
+  <div class="container-bkr grid items-end gap-10 pt-14 lg:grid-cols-12 lg:gap-6 lg:pt-20">
+    <div class="pb-6 lg:col-span-6 lg:pb-24">
+      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-bkr-emerald-dark uppercase">
+        <span class="size-2 bg-bkr-lime" aria-hidden="true"></span>
+        Terdaftar &amp; berizin resmi di Pulau Batam
+      </p>
 
-  <div class="container-bkr relative grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
-    <div>
-      <Badge>
-        <BadgeCheck class="size-4" aria-hidden="true" />
-        Terdaftar &amp; Berizin Resmi di Pulau Batam
-      </Badge>
-
-      <h1 class="mt-6 text-4xl leading-[1.1] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-[2.75rem] xl:text-[3.4rem]">
-        Pengangkut &amp; Pengelola <span class="text-bkr-emerald">Sampah Domestik</span> dan Scrap
-        Terpercaya di Batam
+      <h1 class="mt-6 text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl xl:text-6xl">
+        Pengangkut &amp; Pengelola Sampah Domestik dan Scrap Terpercaya di Batam
       </h1>
 
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-bkr-muted">{company.description}</p>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-bkr-muted">{company.description}</p>
 
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
         <Button href="#kontak" size="lg">
           Konsultasi &amp; Minta Penawaran
-          <ArrowRight class="size-5" aria-hidden="true" />
         </Button>
-        <Button href="#layanan" variant="secondary" size="lg">
+        <a
+          href="#layanan"
+          class="group inline-flex items-center gap-2 font-heading font-semibold text-bkr-navy underline decoration-bkr-lime decoration-2 underline-offset-8 hover:text-bkr-emerald-dark"
+        >
           Lihat Layanan Kami
-        </Button>
-      </div>
-
-      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-bkr-navy">
-        {['Limbah Non-B3', 'Armada Euro 4', 'NIB & SPPL Terverifikasi'].map((item) => (
-          <li class="flex items-center gap-2">
-            <ShieldCheck class="size-4 text-bkr-emerald" aria-hidden="true" />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <div class="relative">
-      <div
-        class="absolute -top-6 -right-6 hidden h-32 w-32 border-t-4 border-r-4 border-bkr-emerald lg:block"
-        aria-hidden="true"
-      ></div>
-      <div
-        class="absolute -bottom-6 -left-6 hidden h-32 w-32 border-b-4 border-l-4 border-bkr-navy lg:block"
-        aria-hidden="true"
-      ></div>
-
-      <div class="relative overflow-hidden rounded-2xl bg-linear-to-br from-bkr-surface to-white p-6 ring-1 ring-slate-200 sm:p-10">
-        <Image
-          src={truckImage}
-          alt={fleet.imageAlt}
-          loading="eager"
-          fetchpriority="high"
-          class="h-auto w-full"
-        />
-        <div class="mt-4 flex items-center justify-between rounded-xl bg-bkr-navy px-5 py-4 text-white">
-          <div>
-            <p class="text-xs tracking-wider text-white/60 uppercase">Armada Operasional</p>
-            <p class="font-heading font-bold">{fleet.unitName}</p>
-          </div>
-          <span class="rounded-md bg-bkr-lime px-2.5 py-1 text-xs font-bold">EURO 4</span>
-        </div>
+          <ArrowRight
+            class="size-4 transition-transform group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </a>
       </div>
     </div>
+
+    <div class="relative z-10 lg:col-span-6 lg:pl-6 xl:-mr-8 xl:pl-10">
+      <!-- Margin negatif menurunkan roda truk tepat di garis "jalan" di bawahnya. -->
+      <Image
+        src={truckImage}
+        alt={fleet.imageAlt}
+        loading="eager"
+        fetchpriority="high"
+        class="-mb-[7.5%] h-auto w-full"
+      />
+    </div>
+  </div>
+
+  <div class="relative bg-bkr-navy text-white">
+    <div
+      class="absolute inset-x-0 top-5 border-t-2 border-dashed border-white/20"
+      aria-hidden="true"
+    ></div>
+    <ul class="container-bkr grid grid-cols-2 pt-12 pb-10 lg:grid-cols-4">
+      {highlights.map((item, index) => (
+        <li
+          class:list={[
+            'py-4 pr-4 lg:border-l lg:border-white/10 lg:pl-6',
+            index === 0 && 'lg:border-l-0 lg:pl-0',
+          ]}
+        >
+          <p class="font-heading text-2xl font-extrabold text-white sm:text-3xl">{item.value}</p>
+          <p class="mt-1 text-xs font-semibold tracking-wider text-bkr-lime uppercase">
+            {item.label}
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">{item.description}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
