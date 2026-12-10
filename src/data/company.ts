@@ -32,7 +32,15 @@ export const company = {
   description:
     'Solusi logistik limbah non-B3, sirkulasi material bekas (scrap), angkutan barang umum, dan pengolahan air limbah domestik yang cepat, aman, serta 100% patuh terhadap regulasi lingkungan hidup.',
   profile:
-    'PT. Bukit Kabil Raya berdiri di Pulau Batam pada tahun 2023 untuk menghadirkan layanan pengelolaan limbah domestik, perdagangan scrap, logistik barang umum, dan pengolahan air limbah yang cepat, tepat, dan bertanggung jawab.',
+    'PT. Bukit Kabil Raya merupakan bagian dari DDT Group yang berdiri di Pulau Batam pada tahun 2023 untuk menghadirkan layanan pengelolaan limbah domestik, perdagangan scrap, logistik barang umum, dan pengolahan air limbah yang cepat, tepat, dan bertanggung jawab.',
+  parentGroup: {
+    name: 'DDT Group',
+    legalName: 'PT. Dwi Damar Tirta',
+    logo: '/images/clients/ddt.png',
+    label: 'Bagian dari DDT Group',
+    description:
+      'Sebagai bagian dari DDT Group (PT. Dwi Damar Tirta), PT. Bukit Kabil Raya didukung standar manajemen, keandalan armada, serta jaringan operasional industri yang telah teruji di Pulau Batam.',
+  },
   vision:
     'Menjadi perusahaan pengolah limbah profesional yang ramah lingkungan dan bertanggung jawab, mengurangi polusi untuk masa depan yang lebih baik.',
   address:

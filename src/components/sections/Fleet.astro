@@ -1,9 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import { Container, Gauge, ShieldCheck } from 'lucide-astro';
 import SectionHeader from '../common/SectionHeader.astro';
 import { fleet, type FleetFeatureIcon } from '../../data/fleet';
-import truckImage from '../../assets/images/truck-armroll.svg';
 
 const icons: Record<FleetFeatureIcon, typeof Gauge> = {
   gauge: Gauge,
@@ -23,8 +21,16 @@ const icons: Record<FleetFeatureIcon, typeof Gauge> = {
 
     <div class="mt-14 grid items-center gap-12 lg:grid-cols-5">
       <div class="lg:col-span-3">
-        <div class="rounded-2xl bg-white p-6 sm:p-10">
-          <Image src={truckImage} alt={fleet.imageAlt} class="h-auto w-full" />
+        <div class="rounded-2xl bg-linear-to-b from-white via-white to-slate-100 p-4 sm:p-6">
+          <img
+            src={fleet.photo}
+            alt={fleet.photoAlt}
+            width={2697}
+            height={1504}
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full object-contain drop-shadow-[0_16px_24px_rgba(15,41,74,0.22)]"
+          />
         </div>
         <dl class="mt-4 grid grid-cols-3 gap-3">
           {fleet.specs.map((spec) => (

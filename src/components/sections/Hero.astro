@@ -10,9 +10,13 @@ import truckImage from '../../assets/images/truck-armroll.svg';
 <section id="beranda" class="relative overflow-hidden bg-white">
   <div class="container-bkr grid items-end gap-10 pt-14 lg:grid-cols-12 lg:gap-6 lg:pt-20">
     <div class="pb-6 lg:col-span-6 lg:pb-24">
-      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-bkr-emerald-dark uppercase">
-        <span class="size-2 bg-bkr-lime" aria-hidden="true"></span>
-        Terdaftar &amp; berizin resmi di Pulau Batam
+      <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-[0.18em] text-bkr-emerald-dark uppercase">
+        <span class="size-2 shrink-0 bg-bkr-lime" aria-hidden="true"></span>
+        <span>{company.parentGroup.label}</span>
+        <span class="text-slate-300" aria-hidden="true">
+          ·
+        </span>
+        <span>Berizin resmi di Pulau Batam</span>
       </p>
 
       <h1 class="mt-6 text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl xl:text-6xl">

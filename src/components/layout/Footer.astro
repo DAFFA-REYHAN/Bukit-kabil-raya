@@ -13,6 +13,21 @@ const nib = legalDocuments.find((doc) => doc.id === 'nib');
     <div class="space-y-4">
       <Logo theme="dark" />
       <p class="text-sm leading-relaxed">{company.profile}</p>
+      <div class="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+        <img
+          src={company.parentGroup.logo}
+          alt={`Logo ${company.parentGroup.name}`}
+          loading="lazy"
+          decoding="async"
+          class="size-9 shrink-0 rounded-lg bg-white object-contain p-1"
+        />
+        <div class="leading-tight">
+          <p class="text-[11px] font-semibold tracking-wider text-bkr-lime uppercase">
+            Afiliasi Grup
+          </p>
+          <p class="text-xs font-semibold text-white">{company.parentGroup.label}</p>
+        </div>
+      </div>
     </div>
 
     <div>
@@ -67,7 +82,7 @@ const nib = legalDocuments.find((doc) => doc.id === 'nib');
   <div class="border-t border-white/10">
     <div class="container-bkr flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
       <p>
-        &copy; {year} {company.name}. Seluruh hak cipta dilindungi.
+        &copy; {year} {company.name} · {company.parentGroup.label}. Seluruh hak cipta dilindungi.
       </p>
       {nib && <p>NIB {nib.number} · Batam, Kepulauan Riau</p>}
     </div>

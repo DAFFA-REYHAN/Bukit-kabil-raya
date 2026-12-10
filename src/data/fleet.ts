@@ -10,6 +10,9 @@ export const fleet = {
   unitName: 'Truk Armroll Hidrolik BKR',
   imageAlt:
     'Ilustrasi truk armroll hidrolik hijau PT. Bukit Kabil Raya dengan kontainer bak tertutup',
+  photo: '/images/fleet/e0219a9a-d999-4fad-a375-b302066507c6.webp',
+  photoAlt:
+    'Foto unit truk armroll hidrolik hijau PT. Bukit Kabil Raya dengan kontainer bak tertutup',
   specs: [
     { label: 'Sistem Angkat', value: 'Hidrolik Grimonz' },
     { label: 'Standar Emisi', value: 'Euro 4' },

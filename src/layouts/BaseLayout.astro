@@ -21,6 +21,11 @@ const jsonLd = {
   name: company.name,
   description: company.description,
   foundingDate: String(company.foundedYear),
+  parentOrganization: {
+    '@type': 'Organization',
+    name: company.parentGroup.name,
+    legalName: company.parentGroup.legalName,
+  },
   telephone: company.phone,
   email: company.email,
   url: Astro.site?.toString(),
