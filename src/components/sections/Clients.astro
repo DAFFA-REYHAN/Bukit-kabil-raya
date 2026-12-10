@@ -1,7 +1,19 @@
 ---
-import { ArrowUpRight } from 'lucide-astro';
+import { ArrowUpRight, MapPin } from 'lucide-astro';
 import SectionHeader from '../common/SectionHeader.astro';
 import { clientInitials, clients } from '../../data/clients';
+
+const industrialZones = [
+  'Kabil Industrial Estate',
+  'Batamindo Industrial Park',
+  'Batu Ampar',
+  'Tanjung Uncang',
+  'Sekupang',
+  'Muka Kuning',
+  'Panbil Industrial Estate',
+  'Nongsa',
+  'Tunas Industrial Estate',
+];
 ---
 
 <section id="klien" class="bg-white py-20 lg:py-28">
@@ -14,10 +26,12 @@ import { clientInitials, clients } from '../../data/clients';
     />
 
     <ul class="mt-14 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7">
-      {clients.map((client) => (
+      {clients.map((client, index) => (
         <li
+          data-reveal="scale"
+          data-delay={(index % 7) * 45}
           class:list={[
-            'group relative flex flex-col items-center justify-between gap-3 rounded-xl border p-4 text-center transition-all duration-300 hover:border-bkr-emerald/40 hover:shadow-md',
+            'group relative flex flex-col items-center justify-between gap-3 rounded-xl border p-4 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-bkr-emerald/40 hover:shadow-md',
             client.badge ? 'border-bkr-navy/25 bg-bkr-surface/40' : 'border-slate-200 bg-white',
           ]}
         >
@@ -85,5 +99,30 @@ import { clientInitials, clients } from '../../data/clients';
         </li>
       ))}
     </ul>
+
+    <div class="mt-14 border-t border-slate-100 pt-10" data-reveal>
+      <p class="text-center text-xs font-semibold tracking-[0.2em] text-bkr-muted uppercase">
+        Jangkauan Kawasan Industri Pulau Batam
+      </p>
+      <div class="marquee-group marquee-mask mt-5 overflow-hidden">
+        <div class="animate-marquee flex w-max gap-3 py-1">
+          {industrialZones.map((zone) => (
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-bkr-surface px-4 py-2 text-xs font-semibold whitespace-nowrap text-bkr-navy">
+              <MapPin class="size-3.5 shrink-0 text-bkr-emerald" aria-hidden="true" />
+              {zone}
+            </span>
+          ))}
+          {industrialZones.map((zone) => (
+            <span
+              aria-hidden="true"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-bkr-surface px-4 py-2 text-xs font-semibold whitespace-nowrap text-bkr-navy"
+            >
+              <MapPin class="size-3.5 shrink-0 text-bkr-emerald" aria-hidden="true" />
+              {zone}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   </div>
 </section>

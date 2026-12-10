@@ -6,7 +6,7 @@ import { company, leaders } from '../../data/company';
 
 <section id="tentang" class="bg-bkr-surface py-20 lg:py-28">
   <div class="container-bkr grid gap-14 lg:grid-cols-2 lg:items-center">
-    <div>
+    <div data-reveal="left">
       <SectionHeader eyebrow="Tentang Kami" title={`Mengenal ${company.name}`} />
       <p class="mt-6 text-lg leading-relaxed">{company.profile}</p>
 
@@ -21,17 +21,21 @@ import { company, leaders } from '../../data/company';
       </figure>
     </div>
 
-    <div>
+    <div data-reveal="left">
       <h3 class="text-sm font-semibold tracking-widest text-bkr-muted uppercase">
         Jajaran Manajemen
       </h3>
       <ul class="mt-4 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-        {leaders.map((leader) => (
-          <li class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5">
+        {leaders.map((leader, index) => (
+          <li
+            data-reveal="right"
+            data-delay={index * 90}
+            class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-bkr-emerald/40 hover:shadow-md"
+          >
             <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-bkr-navy text-white">
               <UserRound class="size-7" aria-hidden="true" />
             </span>
-            <div>
+            <div data-reveal="left">
               <p class="font-heading text-lg font-bold text-bkr-navy">{leader.name}</p>
               <p class="text-sm font-medium text-bkr-emerald">{leader.role}</p>
             </div>

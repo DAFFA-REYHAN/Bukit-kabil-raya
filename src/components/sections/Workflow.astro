@@ -1,0 +1,54 @@
+---
+import { ClipboardList, FileCheck2, PackageCheck, Truck } from 'lucide-astro';
+import SectionHeader from '../common/SectionHeader.astro';
+import { workflowSteps, type WorkflowIcon } from '../../data/workflow';
+
+const icons: Record<WorkflowIcon, typeof ClipboardList> = {
+  clipboard: ClipboardList,
+  package: PackageCheck,
+  truck: Truck,
+  filecheck: FileCheck2,
+};
+---
+
+<section id="alur-kerja" class="bg-bkr-surface py-20 lg:py-28">
+  <div class="container-bkr">
+    <SectionHeader
+      eyebrow="Alur Kerja"
+      title="Proses Layanan Terstruktur & Terukur"
+      description="Mulai dari survey kebutuhan hingga pelaporan ritase rutin, setiap tahapan dirancang agar operasional perusahaan Anda berjalan tanpa gangguan."
+      align="center"
+    />
+
+    <div class="relative mt-16">
+      <div
+        class="pointer-events-none absolute top-11 right-12 left-12 hidden h-0.5 bg-linear-to-r from-bkr-emerald/20 via-bkr-emerald/50 to-bkr-lime/40 lg:block"
+        aria-hidden="true"
+      ></div>
+
+      <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {workflowSteps.map((step, index) => {
+          const Icon = icons[step.icon];
+          return (
+            <li
+              data-reveal
+              data-delay={index * 90}
+              class="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-bkr-emerald/40 hover:shadow-lg"
+            >
+              <div class="flex items-center justify-between">
+                <span class="relative z-10 inline-flex size-12 items-center justify-center rounded-xl bg-bkr-navy text-white transition-all duration-300 group-hover:scale-105 group-hover:bg-bkr-emerald">
+                  <Icon class="size-5" aria-hidden="true" />
+                </span>
+                <span class="font-heading text-2xl font-extrabold text-slate-200 transition-colors group-hover:text-bkr-emerald/30">
+                  {step.number}
+                </span>
+              </div>
+              <h3 class="mt-5 font-heading text-lg font-bold text-bkr-navy">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-bkr-muted">{step.description}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+</section>

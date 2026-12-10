@@ -14,10 +14,11 @@ interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
 const { href, variant = 'primary', size = 'md', class: className, ...rest } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bkr-emerald';
+  'inline-flex items-center justify-center gap-2 rounded-lg font-heading font-semibold transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bkr-emerald';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-bkr-emerald text-white shadow-sm hover:bg-bkr-emerald-dark',
+  primary:
+    'bg-bkr-emerald text-white shadow-sm hover:-translate-y-0.5 hover:bg-bkr-emerald-dark hover:shadow-md hover:shadow-bkr-emerald/25',
   secondary:
     'border border-bkr-navy/20 bg-white text-bkr-navy hover:border-bkr-navy hover:bg-bkr-surface',
   'ghost-light': 'border border-white/30 text-white hover:bg-white/10',

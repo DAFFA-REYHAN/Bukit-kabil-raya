@@ -1,5 +1,5 @@
 ---
-import { CheckCircle2, Eye, FileCheck, X } from 'lucide-astro';
+import { Check, CheckCircle2, Copy, Eye, FileCheck, X } from 'lucide-astro';
 import SectionHeader from '../common/SectionHeader.astro';
 import { company, compliancePoints, legalDocuments } from '../../data/company';
 
@@ -14,8 +14,8 @@ const watermark = `PRATINJAU · ${company.name.toUpperCase()} · `;
         title="Beroperasi dengan Kepatuhan Penuh Terhadap Regulasi Indonesia"
       />
       <ul class="mt-10 space-y-6">
-        {compliancePoints.map((point) => (
-          <li class="flex gap-4">
+        {compliancePoints.map((point, index) => (
+          <li class="flex gap-4" data-reveal="left" data-delay={index * 80}>
             <CheckCircle2 class="mt-1 size-6 shrink-0 text-bkr-emerald" aria-hidden="true" />
             <div>
               <h3 class="text-lg font-bold">{point.title}</h3>
@@ -31,27 +31,51 @@ const watermark = `PRATINJAU · ${company.name.toUpperCase()} · `;
         Dokumen Legalitas Resmi
       </h3>
       <ul class="mt-4 space-y-4">
-        {legalDocuments.map((doc) => (
-          <li class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
-            <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-bkr-navy text-white">
-              <FileCheck class="size-6" aria-hidden="true" />
-            </span>
-            <div class="min-w-0 flex-1">
-              <p class="font-heading font-bold text-bkr-navy">{doc.title}</p>
-              <p class="mt-1 font-mono text-sm break-all text-bkr-emerald-dark">{doc.number}</p>
-              <p class="text-xs text-bkr-muted">{doc.note}</p>
-            </div>
-            <button
-              type="button"
-              class="inline-flex items-center justify-center gap-2 rounded-lg border border-bkr-navy/20 px-4 py-2 text-sm font-semibold text-bkr-navy hover:border-bkr-navy hover:bg-bkr-surface"
-              data-dialog-open={`dialog-${doc.id}`}
-              aria-haspopup="dialog"
+        {legalDocuments.map((doc, index) => {
+          const hasCopyableNumber = /\d/.test(doc.number);
+          return (
+            <li
+              data-reveal="right"
+              data-delay={index * 90}
+              class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md sm:flex-row sm:items-center"
             >
-              <Eye class="size-4" aria-hidden="true" />
-              Pratinjau
-            </button>
-          </li>
-        ))}
+              <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-bkr-navy text-white">
+                <FileCheck class="size-6" aria-hidden="true" />
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="font-heading font-bold text-bkr-navy">{doc.title}</p>
+                <div class="mt-1 flex flex-wrap items-center gap-2">
+                  <p class="font-mono text-sm break-all text-bkr-emerald-dark">{doc.number}</p>
+                  {hasCopyableNumber && (
+                    <button
+                      type="button"
+                      data-copy-text={doc.number}
+                      aria-label={`Salin nomor ${doc.title}`}
+                      class="inline-flex size-7 items-center justify-center rounded-md border border-slate-200 bg-bkr-surface text-bkr-muted transition-colors hover:border-bkr-emerald/40 hover:text-bkr-emerald-dark"
+                    >
+                      <Copy class="size-3.5" data-copy-icon aria-hidden="true" />
+                      <Check
+                        class="hidden size-3.5 text-bkr-emerald"
+                        data-copied-icon
+                        aria-hidden="true"
+                      />
+                    </button>
+                  )}
+                </div>
+                <p class="text-xs text-bkr-muted">{doc.note}</p>
+              </div>
+              <button
+                type="button"
+                class="inline-flex items-center justify-center gap-2 rounded-lg border border-bkr-navy/20 px-4 py-2 text-sm font-semibold text-bkr-navy transition-colors hover:border-bkr-navy hover:bg-bkr-surface"
+                data-dialog-open={`dialog-${doc.id}`}
+                aria-haspopup="dialog"
+              >
+                <Eye class="size-4" aria-hidden="true" />
+                Pratinjau
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </div>
@@ -119,6 +143,29 @@ const watermark = `PRATINJAU · ${company.name.toUpperCase()} · `;
     dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copyText;
+      if (!value || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const copyIcon = button.querySelector('[data-copy-icon]');
+        const copiedIcon = button.querySelector('[data-copied-icon]');
+        copyIcon?.classList.add('hidden');
+        copiedIcon?.classList.remove('hidden');
+        window.dispatchEvent(
+          new CustomEvent('bkr:toast', { detail: 'Nomor dokumen berhasil disalin' }),
+        );
+        window.setTimeout(() => {
+          copyIcon?.classList.remove('hidden');
+          copiedIcon?.classList.add('hidden');
+        }, 1800);
+      } catch {
+        window.dispatchEvent(new CustomEvent('bkr:toast', { detail: 'Gagal menyalin nomor' }));
+      }
     });
   });
 </script>

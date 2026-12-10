@@ -10,18 +10,28 @@ import truckImage from '../../assets/images/truck-armroll.svg';
 <section id="beranda" class="relative overflow-hidden bg-white">
   <div class="container-bkr grid items-end gap-10 pt-14 lg:grid-cols-12 lg:gap-6 lg:pt-20">
     <div class="pb-6 lg:col-span-6 lg:pb-24">
-      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-bkr-emerald-dark uppercase">
+      <p
+        data-reveal
+        data-delay="0"
+        class="flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-bkr-emerald-dark uppercase"
+      >
         <span class="size-2 bg-bkr-lime" aria-hidden="true"></span>
         Terdaftar &amp; berizin resmi di Pulau Batam
       </p>
 
-      <h1 class="mt-6 text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl xl:text-6xl">
+      <h1
+        data-reveal
+        data-delay="80"
+        class="mt-6 text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl xl:text-6xl"
+      >
         Pengangkut &amp; Pengelola Sampah Domestik dan Scrap Terpercaya di Batam
       </h1>
 
-      <p class="mt-6 max-w-lg text-lg leading-relaxed text-bkr-muted">{company.description}</p>
+      <p data-reveal data-delay="160" class="mt-6 max-w-lg text-lg leading-relaxed text-bkr-muted">
+        {company.description}
+      </p>
 
-      <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <div data-reveal data-delay="220" class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
         <Button href="#kontak" size="lg">
           Konsultasi &amp; Minta Penawaran
         </Button>
@@ -38,7 +48,7 @@ import truckImage from '../../assets/images/truck-armroll.svg';
       </div>
     </div>
 
-    <div class="relative z-10 lg:col-span-6 lg:pl-6 xl:-mr-8 xl:pl-10">
+    <div class="animate-truck-in relative z-10 lg:col-span-6 lg:pl-6 xl:-mr-8 xl:pl-10">
       <!-- Margin negatif menurunkan roda truk tepat di garis "jalan" di bawahnya. -->
       <Image
         src={truckImage}
@@ -56,20 +66,31 @@ import truckImage from '../../assets/images/truck-armroll.svg';
       aria-hidden="true"
     ></div>
     <ul class="container-bkr grid grid-cols-2 pt-12 pb-10 lg:grid-cols-4">
-      {highlights.map((item, index) => (
-        <li
-          class:list={[
-            'py-4 pr-4 lg:border-l lg:border-white/10 lg:pl-6',
-            index === 0 && 'lg:border-l-0 lg:pl-0',
-          ]}
-        >
-          <p class="font-heading text-2xl font-extrabold text-white sm:text-3xl">{item.value}</p>
-          <p class="mt-1 text-xs font-semibold tracking-wider text-bkr-lime uppercase">
-            {item.label}
-          </p>
-          <p class="mt-2 text-sm leading-relaxed text-white/60">{item.description}</p>
-        </li>
-      ))}
+      {highlights.map((item, index) => {
+        const isYear = item.value === '2023';
+        const isClients = item.value === '14+ Klien';
+        return (
+          <li
+            class:list={[
+              'py-4 pr-4 lg:border-l lg:border-white/10 lg:pl-6',
+              index === 0 && 'lg:border-l-0 lg:pl-0',
+            ]}
+          >
+            <p
+              class="font-heading text-2xl font-extrabold text-white sm:text-3xl"
+              data-count={isYear ? '2023' : isClients ? '14' : undefined}
+              data-count-start={isYear ? '2000' : undefined}
+              data-count-suffix={isClients ? '+ Klien' : undefined}
+            >
+              {item.value}
+            </p>
+            <p class="mt-1 text-xs font-semibold tracking-wider text-bkr-lime uppercase">
+              {item.label}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-white/60">{item.description}</p>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </section>

@@ -50,8 +50,9 @@ export const company = {
   phoneHref: 'tel:+627783720880',
   // TODO: ganti dengan email domain resmi perusahaan saat website tayang.
   email: 'bukitkabilraya@gmail.com',
-  // TODO: pastikan nomor ini terdaftar di WhatsApp (format internasional tanpa "+").
-  whatsapp: '627783720880',
+  // WhatsApp PIC: Muh. Sidik (0877-0835-6265)
+  whatsapp: '6287708356265',
+  whatsappDisplay: '0877-0835-6265 (Sidik)',
   companyProfilePdf: '/docs/Company-Profile-PT-Bukit-Kabil-Raya-2026.pdf',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Taman+Golf+Residence+3+Sukajadi+Batam+Kota',

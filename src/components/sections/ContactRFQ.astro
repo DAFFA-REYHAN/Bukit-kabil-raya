@@ -1,14 +1,24 @@
 ---
-import { Mail, MapPin, Phone, Send } from 'lucide-astro';
+import { Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-astro';
 import SectionHeader from '../common/SectionHeader.astro';
 import { company } from '../../data/company';
 import { services } from '../../data/services';
 
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 
+const waIntro = encodeURIComponent(
+  `Halo Pak Sidik / ${company.name}, saya ingin meminta penawaran layanan.`,
+);
+
 const contactItems = [
   { icon: MapPin, label: 'Alamat Kantor', value: company.address, href: company.mapsUrl },
   { icon: Phone, label: 'Telepon', value: company.phone, href: company.phoneHref },
+  {
+    icon: MessageCircle,
+    label: 'WhatsApp',
+    value: company.whatsappDisplay,
+    href: `https://wa.me/${company.whatsapp}?text=${waIntro}`,
+  },
   { icon: Mail, label: 'Email', value: company.email, href: `mailto:${company.email}` },
 ];
 
@@ -19,7 +29,7 @@ const labelClass = 'text-sm font-medium text-bkr-navy';
 
 <section id="kontak" class="bg-white py-20 lg:py-28">
   <div class="container-bkr grid gap-12 lg:grid-cols-5">
-    <div class="lg:col-span-2">
+    <div class="lg:col-span-2" data-reveal="left">
       <SectionHeader
         eyebrow="Kontak"
         title="Minta Penawaran Cepat"
@@ -50,6 +60,7 @@ const labelClass = 'text-sm font-medium text-bkr-navy';
     </div>
 
     <form
+      data-reveal="right"
       class="rounded-2xl border border-slate-200 bg-bkr-surface p-6 shadow-sm sm:p-8 lg:col-span-3"
       data-rfq-form
       data-whatsapp={company.whatsapp}
@@ -136,6 +147,20 @@ const labelClass = 'text-sm font-medium text-bkr-navy';
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-rfq-form]');
   const statusEl = document.querySelector<HTMLElement>('[data-rfq-status]');
+  const serviceSelect = form?.querySelector<HTMLSelectElement>('select[name="layanan"]');
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-select-service]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const option = trigger.dataset.selectService;
+      if (!option || !serviceSelect) return;
+      serviceSelect.value = option;
+      serviceSelect.classList.add('ring-2', 'ring-bkr-emerald', 'border-bkr-emerald');
+      window.dispatchEvent(new CustomEvent('bkr:toast', { detail: `Layanan dipilih: ${option}` }));
+      window.setTimeout(() => {
+        serviceSelect.classList.remove('ring-2', 'ring-bkr-emerald', 'border-bkr-emerald');
+      }, 1600);
+    });
+  });
 
   const fields: [string, string][] = [
     ['nama', 'Nama & Jabatan'],
@@ -161,6 +186,9 @@ const labelClass = 'text-sm font-medium text-bkr-navy';
       `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`,
       '_blank',
       'noopener',
+    );
+    window.dispatchEvent(
+      new CustomEvent('bkr:toast', { detail: 'Permintaan diteruskan ke WhatsApp' }),
     );
 
     if (!web3formsKey) {

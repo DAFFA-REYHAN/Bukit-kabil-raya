@@ -1,5 +1,5 @@
 ---
-import { MessageCircle } from 'lucide-astro';
+import { ArrowUp, MessageCircle } from 'lucide-astro';
 import { company } from '../../data/company';
 
 const message = encodeURIComponent(
@@ -7,12 +7,40 @@ const message = encodeURIComponent(
 );
 ---
 
-<a
-  href={`https://wa.me/${company.whatsapp}?text=${message}`}
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Hubungi kami via WhatsApp"
-  class="fixed right-5 bottom-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-bkr-emerald text-white shadow-lg shadow-bkr-emerald/30 transition-transform hover:scale-105 hover:bg-bkr-emerald-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bkr-emerald"
->
-  <MessageCircle class="size-7" aria-hidden="true" />
-</a>
+<div class="fixed right-5 bottom-5 z-40 flex flex-col items-end gap-3">
+  <button
+    type="button"
+    data-back-to-top
+    data-visible="false"
+    aria-label="Kembali ke atas"
+    class="pointer-events-none inline-flex size-11 translate-y-3 items-center justify-center rounded-full border border-slate-200 bg-white text-bkr-navy opacity-0 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-bkr-emerald/40 hover:text-bkr-emerald focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bkr-emerald data-[visible=true]:pointer-events-auto data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100"
+  >
+    <ArrowUp class="size-5" aria-hidden="true" />
+  </button>
+
+  <a
+    href={`https://wa.me/${company.whatsapp}?text=${message}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi kami via WhatsApp"
+    class="group relative inline-flex size-14 items-center justify-center rounded-full bg-bkr-emerald text-white shadow-lg shadow-bkr-emerald/30 transition-transform duration-200 hover:scale-105 hover:bg-bkr-emerald-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bkr-emerald"
+  >
+    <span
+      class="pointer-events-none absolute inset-0 animate-ping rounded-full bg-bkr-emerald/35"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="pointer-events-none absolute right-full mr-3 rounded-lg bg-bkr-navy px-3 py-1.5 font-heading text-xs font-semibold whitespace-nowrap text-white opacity-0 shadow-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:translate-x-1"
+      aria-hidden="true"
+    >
+      Chat WhatsApp
+    </span>
+    <MessageCircle class="relative size-7" aria-hidden="true" />
+  </a>
+</div>
+
+<script>
+  document.querySelector<HTMLButtonElement>('[data-back-to-top]')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
