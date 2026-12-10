@@ -36,6 +36,7 @@ export const company = {
   parentGroup: {
     name: 'DDT Group',
     legalName: 'PT. Dwi Damar Tirta',
+    url: 'https://dwidamartirta.co.id',
     logo: '/images/clients/ddt.png',
     label: 'Bagian dari DDT Group',
     description:

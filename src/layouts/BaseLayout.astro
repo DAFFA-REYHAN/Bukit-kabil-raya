@@ -13,7 +13,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/images/logo-bkr.svg', Astro.site);
+const ogImage = new URL('/images/BKR%20LOGO.webp', Astro.site);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -25,6 +25,7 @@ const jsonLd = {
     '@type': 'Organization',
     name: company.parentGroup.name,
     legalName: company.parentGroup.legalName,
+    url: company.parentGroup.url,
   },
   telephone: company.phone,
   email: company.email,
@@ -49,7 +50,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/webp" href="/images/BKR%20LOGO.webp" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0F294A" />
     <meta name="generator" content={Astro.generator} />

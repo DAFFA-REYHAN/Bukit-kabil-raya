@@ -2,6 +2,10 @@ export interface Client {
   name: string;
   /** Path logo di /public/images/clients (SVG/PNG transparan). Kosongkan untuk menampilkan inisial. */
   logo?: string;
+  /** Penanda khusus pada kartu klien (opsional), misalnya "DDT Group". */
+  badge?: string;
+  /** Tautan eksternal situs perusahaan (opsional). */
+  url?: string;
 }
 
 export const clients: Client[] = [
@@ -14,7 +18,12 @@ export const clients: Client[] = [
   { name: 'JP Nelson', logo: '/images/clients/jpnelson.png' },
   { name: 'PT. Kabil Citranusa', logo: '/images/clients/kabilcitranusa.jpg' },
   { name: 'PT. Duta Surya Makmur', logo: '/images/clients/dutasuryamakmur.jpg' },
-  { name: 'PT. Dwi Damar Tirta', logo: '/images/clients/ddt.png' },
+  {
+    name: 'PT. Dwi Damar Tirta',
+    logo: '/images/clients/ddt.png',
+    badge: 'DDT Group',
+    url: 'https://dwidamartirta.co.id',
+  },
   {
     name: 'PT. Sekupang Makmur Abadi / Sekupang Logistics',
     logo: '/images/clients/sekupanglogistics.png',
