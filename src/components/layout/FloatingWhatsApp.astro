@@ -1,0 +1,18 @@
+---
+import { MessageCircle } from 'lucide-astro';
+import { company } from '../../data/company';
+
+const message = encodeURIComponent(
+  `Halo ${company.name}, saya ingin berkonsultasi mengenai layanan Anda.`,
+);
+---
+
+<a
+  href={`https://wa.me/${company.whatsapp}?text=${message}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Hubungi kami via WhatsApp"
+  class="fixed right-5 bottom-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-bkr-emerald text-white shadow-lg shadow-bkr-emerald/30 transition-transform hover:scale-105 hover:bg-bkr-emerald-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bkr-emerald"
+>
+  <MessageCircle class="size-7" aria-hidden="true" />
+</a>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <!-- Ilustrasi placeholder. Ganti dengan foto asli armada (WebP < 150 KB) di src/assets/images. -->
+  <ellipse cx="330" cy="318" rx="290" ry="12" fill="#0F294A" opacity="0.12"/>
+  <!-- Kontainer armroll -->
+  <path d="M70 150 L92 118 H424 L446 140 V256 H70 Z" fill="#65A30D"/>
+  <path d="M92 118 H424 L446 140 H70 L70 150 Z" fill="#0F294A" opacity="0.18"/>
+  <rect x="70" y="140" width="376" height="10" fill="#0F294A" opacity="0.85"/>
+  <g stroke="#4D7C0F" stroke-width="4">
+    <line x1="120" y1="156" x2="120" y2="248"/>
+    <line x1="170" y1="156" x2="170" y2="248"/>
+    <line x1="220" y1="156" x2="220" y2="248"/>
+    <line x1="270" y1="156" x2="270" y2="248"/>
+    <line x1="320" y1="156" x2="320" y2="248"/>
+    <line x1="370" y1="156" x2="370" y2="248"/>
+    <line x1="420" y1="156" x2="420" y2="248"/>
+  </g>
+  <rect x="150" y="176" width="200" height="50" rx="8" fill="#FFFFFF" opacity="0.95"/>
+  <text x="250" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#0F294A">BKR</text>
+  <!-- Reflektor -->
+  <g>
+    <rect x="76" y="242" width="16" height="8" fill="#DC2626"/><rect x="92" y="242" width="16" height="8" fill="#FFFFFF"/>
+    <rect x="404" y="242" width="16" height="8" fill="#DC2626"/><rect x="420" y="242" width="16" height="8" fill="#FFFFFF"/>
+  </g>
+  <!-- Lengan hidrolik (hook arm) -->
+  <rect x="448" y="96" width="18" height="164" rx="4" fill="#0F294A"/>
+  <path d="M457 96 C 457 78, 432 78, 432 96" fill="none" stroke="#0F294A" stroke-width="8" stroke-linecap="round"/>
+  <rect x="436" y="190" width="40" height="10" rx="3" fill="#334155"/>
+  <!-- Sasis -->
+  <rect x="56" y="256" width="540" height="16" rx="4" fill="#091A30"/>
+  <!-- Kabin -->
+  <path d="M476 256 V168 C476 156 484 148 496 148 H548 C560 148 566 154 570 164 L594 214 V256 Z" fill="#16A34A"/>
+  <path d="M492 164 H546 C552 164 555 167 558 172 L576 210 H492 Z" fill="#CFE9FF"/>
+  <path d="M492 164 H520 L506 210 H492 Z" fill="#FFFFFF" opacity="0.45"/>
+  <rect x="476" y="222" width="118" height="6" fill="#15803D"/>
+  <rect x="586" y="226" width="16" height="10" rx="2" fill="#FDE68A"/>
+  <rect x="584" y="242" width="22" height="20" rx="3" fill="#334155"/>
+  <rect x="500" y="230" width="34" height="4" rx="2" fill="#0F294A" opacity="0.5"/>
+  <!-- Roda -->
+  <g>
+    <circle cx="150" cy="282" r="30" fill="#1E293B"/><circle cx="150" cy="282" r="13" fill="#94A3B8"/><circle cx="150" cy="282" r="5" fill="#1E293B"/>
+    <circle cx="226" cy="282" r="30" fill="#1E293B"/><circle cx="226" cy="282" r="13" fill="#94A3B8"/><circle cx="226" cy="282" r="5" fill="#1E293B"/>
+    <circle cx="534" cy="282" r="30" fill="#1E293B"/><circle cx="534" cy="282" r="13" fill="#94A3B8"/><circle cx="534" cy="282" r="5" fill="#1E293B"/>
+  </g>
+</svg>

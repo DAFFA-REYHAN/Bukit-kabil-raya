@@ -1,0 +1,75 @@
+---
+import { Mail, MapPin, Phone } from 'lucide-astro';
+import Logo from '../common/Logo.astro';
+import { company, legalDocuments, navLinks } from '../../data/company';
+import { services } from '../../data/services';
+
+const year = new Date().getFullYear();
+const nib = legalDocuments.find((doc) => doc.id === 'nib');
+---
+
+<footer class="bg-bkr-navy-dark text-white/70">
+  <div class="container-bkr grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+    <div class="space-y-4">
+      <Logo theme="dark" />
+      <p class="text-sm leading-relaxed">{company.profile}</p>
+    </div>
+
+    <div>
+      <h2 class="font-heading text-sm font-bold tracking-wider text-white uppercase">Navigasi</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {navLinks.map((link) => (
+          <li>
+            <a href={link.href} class="hover:text-bkr-lime">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-heading text-sm font-bold tracking-wider text-white uppercase">Layanan</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {services.map((service) => (
+          <li>
+            <a href="#layanan" class="hover:text-bkr-lime">
+              {service.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-heading text-sm font-bold tracking-wider text-white uppercase">Kontak</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li class="flex gap-3">
+          <MapPin class="mt-0.5 size-4 shrink-0 text-bkr-lime" aria-hidden="true" />
+          <span>{company.address}</span>
+        </li>
+        <li class="flex gap-3">
+          <Phone class="mt-0.5 size-4 shrink-0 text-bkr-lime" aria-hidden="true" />
+          <a href={company.phoneHref} class="hover:text-bkr-lime">
+            {company.phone}
+          </a>
+        </li>
+        <li class="flex gap-3">
+          <Mail class="mt-0.5 size-4 shrink-0 text-bkr-lime" aria-hidden="true" />
+          <a href={`mailto:${company.email}`} class="break-all hover:text-bkr-lime">
+            {company.email}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-bkr flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        &copy; {year} {company.name}. Seluruh hak cipta dilindungi.
+      </p>
+      {nib && <p>NIB {nib.number} · Batam, Kepulauan Riau</p>}
+    </div>
+  </div>
+</footer>

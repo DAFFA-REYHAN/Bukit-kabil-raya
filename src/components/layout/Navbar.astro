@@ -1,0 +1,94 @@
+---
+import { Download, Menu, X } from 'lucide-astro';
+import Button from '../common/Button.astro';
+import Logo from '../common/Logo.astro';
+import { company, navLinks } from '../../data/company';
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+  <nav
+    class="container-bkr flex h-18 items-center justify-between gap-6"
+    aria-label="Navigasi utama"
+  >
+    <Logo />
+
+    <ul class="hidden items-center gap-1 xl:flex">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-bkr-text transition-colors hover:text-bkr-emerald"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="hidden items-center gap-3 xl:flex">
+      <Button href={company.companyProfilePdf} variant="secondary" size="sm" download>
+        <Download class="size-4" aria-hidden="true" />
+        Unduh Compro (PDF)
+      </Button>
+      <Button href="#kontak" size="sm">
+        Minta Penawaran
+      </Button>
+    </div>
+
+    <button
+      type="button"
+      class="inline-flex size-11 items-center justify-center rounded-lg text-bkr-navy hover:bg-bkr-surface xl:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Buka menu navigasi"
+      data-menu-toggle
+    >
+      <Menu class="size-6" data-icon-open aria-hidden="true" />
+      <X class="hidden size-6" data-icon-close aria-hidden="true" />
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white xl:hidden" data-menu>
+    <ul class="container-bkr flex flex-col py-3">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="block rounded-md px-2 py-3 font-medium text-bkr-navy hover:bg-bkr-surface"
+            data-menu-link
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="container-bkr grid gap-3 pb-5 sm:grid-cols-2">
+      <Button href={company.companyProfilePdf} variant="secondary" download>
+        <Download class="size-4" aria-hidden="true" />
+        Unduh Compro (PDF)
+      </Button>
+      <Button href="#kontak" data-menu-link>
+        Minta Penawaran
+      </Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !menu) return;
+    menu.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+    toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+  }
+
+  toggle?.addEventListener('click', () => setOpen(menu?.classList.contains('hidden') ?? false));
+  menu?.querySelectorAll('[data-menu-link]').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+</script>

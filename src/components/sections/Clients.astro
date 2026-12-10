@@ -1,0 +1,40 @@
+---
+import SectionHeader from '../common/SectionHeader.astro';
+import { clientInitials, clients } from '../../data/clients';
+---
+
+<section id="klien" class="bg-white py-20 lg:py-28">
+  <div class="container-bkr">
+    <SectionHeader
+      eyebrow="Klien & Mitra"
+      title="Klien & Mitra Kami"
+      description="Dipercaya oleh berbagai perusahaan multinasional, manufaktur, dan galangan kapal terkemuka di Batam:"
+      align="center"
+    />
+
+    <ul class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+      {clients.map((client) => (
+        <li class="group flex aspect-4/3 flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-center grayscale transition-all duration-300 hover:border-bkr-emerald/40 hover:shadow-lg hover:grayscale-0">
+          {client.logo ? (
+            <img
+              src={client.logo}
+              alt={`Logo ${client.name}`}
+              loading="lazy"
+              class="max-h-14 w-auto object-contain opacity-70 group-hover:opacity-100"
+            />
+          ) : (
+            <span
+              class="inline-flex size-12 items-center justify-center rounded-full bg-linear-to-br from-bkr-navy to-bkr-emerald font-heading text-sm font-extrabold text-white"
+              aria-hidden="true"
+            >
+              {clientInitials(client.name)}
+            </span>
+          )}
+          <span class="text-xs leading-snug font-semibold text-bkr-muted group-hover:text-bkr-navy">
+            {client.name}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

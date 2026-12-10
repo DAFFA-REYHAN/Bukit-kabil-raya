@@ -1,0 +1,194 @@
+---
+import { Mail, MapPin, Phone, Send } from 'lucide-astro';
+import SectionHeader from '../common/SectionHeader.astro';
+import { company } from '../../data/company';
+import { services } from '../../data/services';
+
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+
+const contactItems = [
+  { icon: MapPin, label: 'Alamat Kantor', value: company.address, href: company.mapsUrl },
+  { icon: Phone, label: 'Telepon', value: company.phone, href: company.phoneHref },
+  { icon: Mail, label: 'Email', value: company.email, href: `mailto:${company.email}` },
+];
+
+const inputClass =
+  'mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-bkr-navy placeholder:text-slate-400 focus:border-bkr-emerald focus:ring-2 focus:ring-bkr-emerald/20 focus:outline-none';
+const labelClass = 'text-sm font-medium text-bkr-navy';
+---
+
+<section id="kontak" class="bg-white py-20 lg:py-28">
+  <div class="container-bkr grid gap-12 lg:grid-cols-5">
+    <div class="lg:col-span-2">
+      <SectionHeader
+        eyebrow="Kontak"
+        title="Minta Penawaran Cepat"
+        description="Isi formulir dan tim kami akan menghubungi Anda dengan penawaran yang sesuai kebutuhan operasional perusahaan Anda."
+      />
+      <ul class="mt-10 space-y-4">
+        {contactItems.map(({ icon: Icon, label, value, href }) => (
+          <li>
+            <a
+              href={href}
+              target={href.startsWith('http') ? '_blank' : undefined}
+              rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="flex gap-4 rounded-xl border border-slate-200 p-5 transition-colors hover:border-bkr-emerald/40 hover:bg-bkr-surface"
+            >
+              <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-bkr-emerald/10 text-bkr-emerald">
+                <Icon class="size-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span class="block text-xs font-semibold tracking-wider text-bkr-muted uppercase">
+                  {label}
+                </span>
+                <span class="mt-0.5 block font-medium break-words text-bkr-navy">{value}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <form
+      class="rounded-2xl border border-slate-200 bg-bkr-surface p-6 shadow-sm sm:p-8 lg:col-span-3"
+      data-rfq-form
+      data-whatsapp={company.whatsapp}
+      data-web3forms-key={web3formsKey}
+      data-company={company.name}
+    >
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class={labelClass}>
+          Nama Lengkap &amp; Jabatan
+          <input
+            name="nama"
+            required
+            autocomplete="name"
+            placeholder="Budi Santoso — GA Manager"
+            class={inputClass}
+          />
+        </label>
+        <label class={labelClass}>
+          Nama Perusahaan
+          <input
+            name="perusahaan"
+            required
+            autocomplete="organization"
+            placeholder="PT. Contoh Industri"
+            class={inputClass}
+          />
+        </label>
+        <label class={labelClass}>
+          Nomor WhatsApp / Telepon
+          <input
+            name="telepon"
+            type="tel"
+            required
+            autocomplete="tel"
+            placeholder="08xx xxxx xxxx"
+            class={inputClass}
+          />
+        </label>
+        <label class={labelClass}>
+          Jenis Layanan
+          <select name="layanan" required class={inputClass}>
+            <option value="" disabled selected>
+              Pilih layanan
+            </option>
+            {services.map((service) => (
+              <option value={service.formOption}>{service.formOption}</option>
+            ))}
+          </select>
+        </label>
+        <label class:list={[labelClass, 'sm:col-span-2']}>
+          Lokasi / Kawasan Industri
+          <input
+            name="lokasi"
+            required
+            placeholder="Contoh: Kabil Industrial Estate"
+            class={inputClass}
+          />
+        </label>
+        <label class:list={[labelClass, 'sm:col-span-2']}>
+          Catatan / Estimasi Volume Limbah
+          <textarea
+            name="catatan"
+            rows="4"
+            placeholder="Contoh: ±3 kontainer per minggu, jadwal pengangkutan pagi"
+            class={inputClass}
+          ></textarea>
+        </label>
+      </div>
+
+      <button
+        type="submit"
+        class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-bkr-emerald px-6 py-3.5 font-heading font-semibold text-white shadow-sm transition-colors hover:bg-bkr-emerald-dark disabled:opacity-60 sm:w-auto"
+      >
+        <Send class="size-5" aria-hidden="true" />
+        Kirim Permintaan Penawaran
+      </button>
+      <p class="mt-4 text-sm text-bkr-muted" role="status" aria-live="polite" data-rfq-status>
+        Permintaan akan diteruskan ke WhatsApp tim penjualan kami.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-rfq-form]');
+  const statusEl = document.querySelector<HTMLElement>('[data-rfq-status]');
+
+  const fields: [string, string][] = [
+    ['nama', 'Nama & Jabatan'],
+    ['perusahaan', 'Perusahaan'],
+    ['telepon', 'WhatsApp/Telepon'],
+    ['layanan', 'Jenis Layanan'],
+    ['lokasi', 'Lokasi'],
+    ['catatan', 'Catatan/Volume'],
+  ];
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const { whatsapp, web3formsKey, company } = form.dataset;
+
+    const lines = fields.map(
+      ([key, label]) => `*${label}:* ${String(data.get(key) ?? '-') || '-'}`,
+    );
+    const message = [`Halo ${company}, saya ingin meminta penawaran:`, '', ...lines].join('\n');
+
+    // Buka WhatsApp lebih dulu agar tidak diblokir popup blocker.
+    window.open(
+      `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener',
+    );
+
+    if (!web3formsKey) {
+      if (statusEl)
+        statusEl.textContent = 'Terima kasih! Silakan lanjutkan pengiriman di WhatsApp.';
+      form.reset();
+      return;
+    }
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          subject: `RFQ Website — ${String(data.get('perusahaan') ?? '')}`,
+          ...Object.fromEntries(data.entries()),
+        }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      if (statusEl)
+        statusEl.textContent =
+          'Terima kasih! Salinan permintaan Anda telah terkirim ke email kami.';
+      form.reset();
+    } catch {
+      if (statusEl)
+        statusEl.textContent =
+          'Email gagal terkirim, namun Anda tetap dapat melanjutkan via WhatsApp.';
+    }
+  });
+</script>

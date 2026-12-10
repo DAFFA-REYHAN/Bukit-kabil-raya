@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bkr-navy: #0f294a;
+  --color-bkr-navy-dark: #091a30;
+  --color-bkr-emerald: #16a34a;
+  --color-bkr-emerald-dark: #15803d;
+  --color-bkr-lime: #65a30d;
+  --color-bkr-surface: #f4f7fa;
+  --color-bkr-text: #334155;
+  --color-bkr-muted: #64748b;
+
+  --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-body text-bkr-text antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-bkr-navy;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@utility container-bkr {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility bg-grid-technical {
+  background-image:
+    linear-gradient(to right, rgb(15 41 74 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 41 74 / 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
